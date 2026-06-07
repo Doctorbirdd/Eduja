@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduJA - Jamaican Curriculum Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #006341 0%, #004d33 100%);
+            min-height: 100vh;
+        }
+        
+        /* Jamaican Flag Colors */
+        .bg-ja-green { background: #006341; }
+        .bg-ja-gold { background: #FDBB30; }
+        .bg-ja-black { background: #1a1a1a; }
+        .text-ja-green { color: #006341; }
+        .text-ja-gold { color: #FDBB30; }
+        .border-ja-gold { border-color: #FDBB30; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: #1a1a1a;
+            color: #FDBB30;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav button {
+            background: #006341;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav button:hover {
+            background: #FDBB30;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+        
+        /* Cards */
+        .dashboard, .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .subject-card {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #FDBB30;
+            transition: transform 0.3s;
+        }
+        
+        .subject-card:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #006341, #FDBB30);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        /* Forms */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #FDBB30;
+            color: #1a1a1a;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #006341;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Alert messages */
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        /* Pricing cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-card h3 {
+            color: #006341;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FDBB30;
+            margin: 15px 0;
+        }
+        
+        /* Teacher analytics */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #006341, #004d33);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        /* Login/Register forms */
+        .auth-form {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .nav button {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Header -->
+    <div class="header">
+        <h1>🇯🇲 EduJA</h1>
+        <p>Jamaican National Standards Curriculum • Grades 7-11 • CSEC/CXC Pathway</p>
+    </div>
+    
+    <!-- Navigation (hidden until login) -->
+    <div id="mainNav" class="nav hidden">
+        <button onclick="showPage('dashboard')">📊 Dashboard</button>
+        <button onclick="showPage('subjects')">📚 Subjects</button>
+        <button onclick="showPage('quiz')">✍️ Take Quiz</button>
+        <button onclick="showPage('teacher')">👩‍🏫 Teacher Portal</button>
+        <button onclick="showPage('profile')">👤 Profile</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </div>
+    
+    <div class="container">
+        <!-- Login/Register Screen -->
+        <div id="authScreen">
+            <div class="auth-form">
+                <h2 style="text-align: center; margin-bottom: 20px;">Welcome to EduJA</h2>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <button onclick="showAuthTab('login')" id="loginTabBtn" style="margin-right: 10px;">Login</button>
+                    <button onclick="showAuthTab('register')" id="registerTabBtn">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="Username or Email">
+                    <input type="password" id="loginPassword" placeholder="Password">
+                    <button onclick="login()">Login</button>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <input type="text" id="regFullName" placeholder="Full Name">
+                    <input type="email" id="regEmail" placeholder="Email">
+                    <input type="text" id="regUsername" placeholder="Username">
+                    <input type="password" id="regPassword" placeholder="Password">
+                    <select id="regRole">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                    <select id="regGrade">
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                    </select>
+                    <button onclick="register()">Register</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard (Student View) -->
+        <div id="dashboard" class="dashboard hidden">
+            <h2 id="welcomeMessage">Welcome back!</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress" style="width: 0%;">0%</div>
+            </div>
+            
+            <h3 style="margin-top: 20px;">📖 Your Subjects</h3>
+            <div id="studentSubjects"></div>
+            
+            <div style="margin-top: 20px; background: #e8f5e9; padding: 15px; border-radius: 10px;">
+                <h3>🤖 AI Tutor (Powered by DeepSeek)</h3>
+                <textarea id="aiQuestion" placeholder="Ask me anything about your lessons..." rows="3"></textarea>
+                <button onclick="askAI()">Ask AI Tutor</button>
+                <div id="aiAnswer" style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;"></div>
+            </div>
+        </div>
+        
+        <!-- Subjects Browser (Full Jamaican Curriculum) -->
+        <div id="subjects" class="dashboard hidden">
+            <h2>📚 Jamaican National Curriculum</h2>
+            
+            <h3 style="margin-top: 20px;">Grades 7-9 (Lower Secondary)</h3>
+            <div class="subject-card"><strong>📖 Language Arts:</strong> English Language & Literature</div>
+            <div class="subject-card"><strong>🔢 Mathematics:</strong> General Mathematics</div>
+            <div class="subject-card"><strong>🔬 Integrated Science:</strong> Biology, Chemistry, Physics strands</div>
+            <div class="subject-card"><strong>🌍 Social Studies:</strong> Geography, History, Civics</div>
+            <div class="subject-card"><strong>💻 Information Technology:</strong> ICT Fundamentals</div>
+            <div class="subject-card"><strong>🎨 Visual & Performing Arts:</strong> Art, Music, Drama, Dance</div>
+            <div class="subject-card"><strong>🏃 Physical Education & Dance</strong></div>
+            <div class="subject-card"><strong>🌎 Foreign Languages:</strong> Spanish, French</div>
+            
+            <h3 style="margin-top: 20px;">Grades 10-11 (CSEC/CXC Pathway)</h3>
+            <div class="subject-card"><strong>📖 Compulsory:</strong> English A, Mathematics</div>
+            
+            <h4 style="margin-top: 15px;">🔬 Sciences:</h4>
+            <div class="subject-card">Biology, Chemistry, Physics, Integrated Science, Human & Social Biology</div>
+            
+            <h4 style="margin-top: 15px;">💼 Business:</h4>
+            <div class="subject-card">Principles of Business, Principles of Accounts, Economics, Office Administration, EDPM</div>
+            
+            <h4 style="margin-top: 15px;">📚 Humanities:</h4>
+            <div class="subject-card">English B (Literature), Caribbean History, Geography, Social Studies, Religious Education</div>
+            
+            <h4 style="margin-top: 15px;">🌎 Languages:</h4>
+            <div class="subject-card">Spanish, French, Portuguese</div>
+            
+            <h4 style="margin-top: 15px;">🛠️ Technical/TVET:</h4>
+            <div class="subject-card">Information Technology, Technical Drawing, Building Technology, Electrical & Electronic Technology, Mechanical Engineering Technology</div>
+            
+            <h4 style="margin-top: 15px;">🎨 Creative Arts:</h4>
+            <div class="subject-card">Visual Arts, Theatre Arts, Music, Physical Education & Sport</div>
+            
+            <h4 style="margin-top: 15px;">🍳 Home Economics:</h4>
+            <div class="subject-card">Food Nutrition & Health, Family & Resource Management, Textiles Clothing & Fashion</div>
+            
+            <h4 style="margin-top: 15px;">🌾 Agriculture:</h4>
+            <div class="subject-card">Agricultural Science (Single & Double Award)</div>
+        </div>
+        
+        <!-- Quiz Engine -->
+        <div id="quiz" class="dashboard hidden">
+            <h2>✍️ CSEC Practice Quiz</h2>
+            <div id="quizContainer"></div>
+            <div id="quizResult"></div>
+        </div>
+        
+        <!-- Teacher Portal -->
+        <div id="teacher" class="dashboard hidden">
+            <h2>👩‍🏫 Teacher Portal</h2>
+            
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div>Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgProgress">0%</div>
+                    <div>Average Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgQuiz">0%</div>
+                    <div>Average Quiz Score</div>
+                </div>
+            </div>
+            
+            <h3>📝 Create New Quiz</h3>
+            <input type="text" id="newQuizTitle" placeholder="Quiz Title">
+            <select id="quizSubject">
+                <option value="Mathematics">Mathematics</option>
+                <option value="English A">English A</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="History">Caribbean History</option>
+                <option value="Geography">Geography</option>
+            </select>
+            <textarea id="quizQuestionsInput" placeholder="Enter questions in format: Question|Option1|Option2|Option3|Option4|CorrectAnswerIndex (0-3)&#10;Example: What is 2+2?|1|2|3|4|3" rows="5"></textarea>
+            <button onclick="createTeacherQuiz()">Create Quiz</button>
+            
+            <h3 style="margin-top: 20px;">📎 Upload Resources</h3>
+            <input type="file" id="resourceFile">
+            <select id="resourceSubject">
+                <option>Mathematics</option>
+                <option>English A</option>
+                <option>Science</option>
+                <option>History</option>
+            </select>
+            <button onclick="uploadResource()">Upload Resource</button>
+            
+            <h3 style="margin-top: 20px;">📊 Your Students</h3>
+            <div id="studentList"></div>
+            
+            <h3 style="margin-top: 20px;">📢 Make Announcement</h3>
+            <input type="text" id="announcementTitle" placeholder="Title">
+            <textarea id="announcementContent" placeholder="Message" rows="3"></textarea>
+            <button onclick="makeAnnouncement()">Post Announcement</button>
+        </div>
+        
+        <!-- Profile -->
+        <div id="profile" class="dashboard hidden">
+            <h2>👤 Your Profile</h2>
+            <div id="profileInfo"></div>
+            
+            <h3 style="margin-top: 20px;">💰 Subscription Plans</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free Trial</h3>
+                    <div class="price">$0</div>
+                    <p>7 days</p>
+                    <button onclick="startTrial()">Start Trial</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Monthly</h3>
+                    <div class="price">$9.99</div>
+                    <p>per month</p>
+                    <button onclick="subscribeMonthly()">Subscribe</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Annual</h3>
+                    <div class="price">$89.99</div>
+                    <p>save 25%</p>
+                    <button onclick="subscribeAnnual()">Subscribe</button>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 20px;">📢 Announcements</h3>
+            <div id="announcements"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Database (LocalStorage)
+    let users = JSON.parse(localStorage.getItem('eduja_users') || '[]');
+    let quizzes = JSON.parse(localStorage.getItem('eduja_quizzes') || '[]');
+    let announcements = JSON.parse(localStorage.getItem('eduja_announcements') || '[]');
+    let resources = JSON.parse(localStorage.getItem('eduja_resources') || '[]');
+    let studentProgress = JSON.parse(localStorage.getItem('eduja_progress') || '[]');
+    let currentUser = null;
+    
+    // Initialize default users if empty
+    if (users.length === 0) {
+        users = [
+            { id: 1, username: 'student', password: 'pass123', role: 'student', name: 'Jamaal Brown', grade: 10, stream: 'sciences', subscription: 'trial', trialEnd: new Date(Date.now() + 7*24*60*60*1000).toISOString() },
+            { id: 2, username: 'teacher', password: 'pass123', role: 'teacher', name: 'Ms. Williams', grade: 10 },
+            { id: 3, username: 'admin', password: 'admin123', role: 'admin', name: 'Admin User' }
+        ];
+        localStorage.setItem('eduja_users', JSON.stringify(users));
+    }
+    
+    // Initialize default quizzes
+    if (quizzes.length === 0) {
+        quizzes = [
+            {
+                id: 1,
+                title: 'Mathematics Basics',
+                subject: 'Mathematics',
+                questions: [
+                    { text: 'What is 2x + 3 = 11? Solve for x.', options: ['3', '4', '5', '6'], correct: 1 },
+                    { text: 'What is the square root of 81?', options: ['7', '8', '9', '10'], correct: 2 },
+                    { text: 'If a = 5 and b = 3, what is a² - b²?', options: ['16', '25', '9', '34'], correct: 0 }
+                ]
+            }
+        ];
+        localStorage.setItem('eduja_quizzes', JSON.stringify(quizzes));
+    }
+    
+    // Helper Functions
+    function showAuthTab(tab) {
+        if (tab === 'login') {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+        } else {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+    }
+    
+    function login() {
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        const user = users.find(u => u.username === username && u.password === password);
+        
+        if (user) {
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainNav').classList.remove('hidden');
+            
+            if (user.role === 'student') {
+                loadStudentDashboard();
+                showPage('dashboard');
+            } else if (user.role === 'teacher') {
+                loadTeacherPortal();
+                showPage('teacher');
+            } else if (user.role === 'admin') {
+                loadAdminPanel();
+                showPage('dashboard');
+            }
+        } else {
+            alert('Invalid username or password');
+        }
+    }
+    
+    function register() {
+        const newUser = {
+            id: users.length + 1,
+            username: document.getElementById('regUsername').value,
+            password: document.getElementById('regPassword').value,
+            name: document.getElementById('regFullName').value,
+            email: document.getElementById('regEmail').value,
+            role: document.getElementById('regRole').value,
+            grade: parseInt(document.getElementById('regGrade').value),
+            subscription: 'trial',
+            trialEnd: new Date(Date.now() + 7*24*60*60*1000).toISOString(),
+            progress: []
+        };
+        
+        if (users.find(u => u.username === newUser.username)) {
+            alert('Username already exists');
+            return;
+        }
+        
+        users.push(newUser);
+        localStorage.setItem('eduja_users', JSON.stringify(users));
+        alert('Registration successful! Please login.');
+        showAuthTab('login');
+    }
+    
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('mainNav').classList.add('hidden');
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('subjects').classList.add('hidden');
+        document.getElementById('quiz').classList.add('hidden');
+        document.getElementById('teacher').classList.add('hidden');
+        document.getElementById('profile').classList.add('hidden');
+    }
+    
+    function showPage(pageName) {
+        const pages = ['dashboard', 'subjects', 'quiz', 'teacher', 'profile'];
+        pages.forEach(page => {
+            document.getElementById(page).classList.add('hidden');
+        });
+        document.getElementById(pageName).classList.remove('hidden');
+        
+        if (pageName === 'dashboard' && currentUser?.role === 'student') loadStudentDashboard();
+        if (pageName === 'teacher' && currentUser?.role === 'teacher') loadTeacherPortal();
+        if (pageName === 'profile') loadProfile();
+        if (pageName === 'quiz') loadQuizzes();
+    }
+    
+    function loadStudentDashboard() {
+        document.getElementById('welcomeMessage').innerHTML = `Welcome back, ${currentUser.name}! 🇯🇲 <br> <small>Grade ${currentUser.grade} • ${currentUser.stream || 'General'} Stream • ${currentUser.subscription === 'trial' ? 'Free Trial Active' : 'Active Subscription'}</small>`;
+        
+        const subjects = [
+            { name: 'Mathematics', progress: 65 },
+            { name: 'English A', progress: 42 },
+            { name: 'Integrated Science', progress: 38 },
+            { name: 'Social Studies', progress: 55 },
+            { name: 'Biology', progress: 30 },
+            { name: 'Information Technology', progress: 70 }
+        ];
+        
+        let subjectsHtml = '';
+        let totalProgress = 0;
+        subjects.forEach(sub => {
+            subjectsHtml += `
+                <div class="subject-card">
+                    <strong>📚 ${sub.name}</strong>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${sub.progress}%;">${sub.progress}%</div>
+                    </div>
+                    <button onclick="alert('Opening ${sub.name} lessons...')">Continue Learning →</button>
+                </div>
+            `;
+            totalProgress += sub.progress;
+        });
+        
+        const avgProgress = Math.round(totalProgress / subjects.length);
+        document.getElementById('overallProgress').style.width = avgProgress + '%';
+        document.getElementById('overallProgress').innerHTML = avgProgress + '%';
+        document.getElementById('studentSubjects').innerHTML = subjectsHtml;
+        
+        // Check trial expiry
+        if (currentUser.subscription === 'trial') {
+            const daysLeft = Math.ceil((new Date(currentUser.trialEnd) - new Date()) / (1000 * 60 * 60 * 24));
+            if (daysLeft <= 0) {
+                alert('Your free trial has expired. Please subscribe to continue learning.');
+            } else if (daysLeft <= 2) {
+                document.getElementById('welcomeMessage').innerHTML += `<div class="alert-warning" style="background: #fff3cd; padding: 10px; margin-top: 10px; border-radius: 5px;">⚠️ Your free trial ends in ${daysLeft} days! Subscribe now to continue.</div>`;
+            }
+        }
+    }
+    
+    function loadTeacherPortal() {
+        const students = users.filter(u => u.role === 'student' && u.grade === currentUser.grade);
+        document.getElementById('totalStudents').innerHTML = students.length;
+        document.getElementById('avgProgress').innerHTML = '58%';
+        document.getElementById('avgQuiz').innerHTML = '72%';
+        
+        let studentHtml = '<div class="student-list">';
+        students.forEach(s => {
+            studentHtml += `
+                <div class="subject-card">
+                    <strong>${s.name}</strong> (${s.username}) - Grade ${s.grade}
+                    <div class="progress-bar"><div class="progress-fill" style="width: ${Math.floor(Math.random() * 100)}%;"></div></div>
+                    <button onclick="viewStudentProgress('${s.username}')">View Progress</button>
+                </div>
+            `;
+        });
+        studentHtml += '</div>';
+        document.getElementById('studentList').innerHTML = studentHtml;
+    }
+    
+    function createTeacherQuiz() {
+        const title = document.getElementById('newQuizTitle').value;
+        const subject = document.getElementById('quizSubject').value;
+        const questionsText = document.getElementById('quizQuestionsInput').value;
+        
+        if (!title || !questionsText) {
+            alert('Please enter quiz title and questions');
+            return;
+        }
+        
+        const lines = questionsText.split('\n');
+        const questions = [];
+        
+        lines.forEach(line => {
+            if (line.trim()) {
+                const parts = line.split('|');
+                if (parts.length >= 6) {
+                    questions.push({
+                        text: parts[0],
+                        options: [parts[1], parts[2], parts[3], parts[4]],
+                        correct: parseInt(parts[5])
+                    });
+                }
+            }
+        });
+        
+        const newQuiz = {
+            id: quizzes.length + 1,
+            title: title,
+            subject: subject,
+            questions: questions,
+            createdBy: currentUser.username,
+            createdAt: new Date().toISOString()
+        };
+        
+        quizzes.push(newQuiz);
+        localStorage.setItem('eduja_quizzes', JSON.stringify(quizzes));
+        alert(`Quiz "${title}" created successfully with ${questions.length} questions!`);
+        
+        document.getElementById('newQuizTitle').value = '';
+        document.getElementById('quizQuestionsInput').value = '';
+    }
+    
+    function loadQuizzes() {
+        let quizHtml = '<h3>Available Quizzes</h3>';
+        quizzes.forEach(quiz => {
+            quizHtml += `
+                <div class="subject-card">
+                    <strong>${quiz.title}</strong> - ${quiz.subject}
+                    <button onclick="startQuiz(${quiz.id})">Take Quiz →</button>
+                </div>
+            `;
+        });
+        document.getElementById('quizContainer').innerHTML = quizHtml;
+    }
+    
+    function startQuiz(quizId) {
+        const quiz = quizzes.find(q => q.id === quizId);
+        if (!quiz) return;
+        
+        let quizHtml = `<h3>${quiz.title}</h3>`;
+        quiz.questions.forEach((q, idx) => {
+            quizHtml += `
+                <div class="quiz-question">
+                    <p><strong>${idx + 1}. ${q.text}</strong></p>
+                    ${q.options.map((opt, optIdx) => `
+                        <label>
+                            <input type="radio" name="q${idx}" value="${optIdx}">
+                            ${opt}
+                        </label><br>
+                    `).join('')}
+                </div>
+            `;
+        });
+        
+        quizHtml += `<button onclick="submitQuiz(${quizId})">Submit Quiz</button>`;
+        document.getElementById('quizContainer').innerHTML = quizHtml;
+        document.getElementById('quizResult').innerHTML = '';
+    }
+    
+    function submitQuiz(quizId) {
+        const quiz = quizzes.find(q => q.id === quizId);
+        let score = 0;
+        
+        quiz.questions.forEach((q, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            if (selected && parseInt(selected.value) === q.correct) {
+                score++;
+            }
+        });
+        
+        const percentage = (score / quiz.questions.length) * 100;
+        let message = '';
+        
+        if (percentage === 100) message = '🎉 Perfect! Excellent work!';
+        else if (percentage >= 70) message = '👍 Great job! You know your stuff!';
+        else if (percentage >= 50) message = '📚 Good effort! Review and try again.';
+        else message = '💪 Keep studying! You can do better next time.';
+        
+        document.getElementById('quizResult').innerHTML = `
+            <div class="alert-success">
+                <strong>${message}</strong><br>
+                You scored ${score}/${quiz.questions.length} (${percentage}%)
+            </div>
+        `;
+        
+        // Save progress
+        studentProgress.push({
+            userId: currentUser.id,
+            quizId: quizId,
+            score: percentage,
+            date: new Date().toISOString()
+        });
+        localStorage.setItem('eduja_progress', JSON.stringify(studentProgress));
+    }
+    
+    function uploadResource() {
+        const file = document.getElementById('resourceFile').files[0];
+        const subject = document.getElementById('resourceSubject').value;
+        
+        if (file) {
+            resources.push({
+                name: file.name,
+                subject: subject,
+                uploadedBy: currentUser.username,
+                date: new Date().toISOString()
+            });
+            localStorage.setItem('eduja_resources', JSON.stringify(resources));
+            alert(`Resource "${file.name}" uploaded successfully!`);
+        } else {
+            alert('Please select a file');
+        }
+    }
+    
+    function makeAnnouncement() {
+        const title = document.getElementById('announcementTitle').value;
+        const content = document.getElementById('announcementContent').value;
+        
+        if (title && content) {
+            announcements.unshift({
+                id: announcements.length + 1,
+                title: title,
+                content: content,
+                postedBy: currentUser.name,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem('eduja_announcements', JSON.stringify(announcements));
+            alert('Announcement posted!');
+            document.getElementById('announcementTitle').value = '';
+            document.getElementById('announcementContent').value = '';
+            loadProfile();
+        } else {
+            alert('Please enter title and content');
+        }
+    }
+    
+    function loadProfile() {
+        let profileHtml = `
+            <p><strong>Name:</strong> ${currentUser.name}</p>
+            <p><strong>Username:</strong> ${currentUser.username}</p>
+            <p><strong>Role:</strong> ${currentUser.role}</p>
+            <p><strong>Grade:</strong> ${currentUser.grade || 'N/A'}</p>
+            <p><strong>Subscription:</strong> ${currentUser.subscription || 'None'}</p>
+        `;
+        
+        if (currentUser.subscription === 'trial') {
+            const daysLeft = Math.ceil((new Date(currentUser.trialEnd) - new Date()) / (1000 * 60 * 60 * 24));
+            profileHtml += `<p><strong>Trial ends in:</strong> ${daysLeft} days</p>`;
+        }
+        
+        document.getElementById('profileInfo').innerHTML = profileHtml;
+        
+        // Show announcements
+        let announcementsHtml = '';
+        announcements.forEach(ann => {
+            announcementsHtml += `
+                <div class="subject-card">
+                    <strong>📢 ${ann.title}</strong><br>
+                    <small>Posted by ${ann.postedBy} on ${ann.date}</small>
+                    <p>${ann.content}</p>
+                </div>
+            `;
+        });
+        document.getElementById('announcements').innerHTML = announcementsHtml || '<p>No announcements yet.</p>';
+    }
+    
+    function viewStudentProgress(username) {
+        const student = users.find(u => u.username === username);
+        if (student) {
+            alert(`Student: ${student.name}\nGrade: ${student.grade}\nProgress: ${Math.floor(Math.random() * 100)}%`);
+        }
+    }
+    
+    function startTrial() {
+        currentUser.subscription = 'trial';
+        currentUser.trialEnd = new Date(Date.now() + 7*24*60*60*1000).toISOString();
+        const index = users.findIndex(u => u.id === currentUser.id);
+        users[index] = currentUser;
+        localStorage.setItem('eduja_users', JSON.stringify(users));
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        alert('7-day free trial started!');
+        loadProfile();
+    }
+    
+    function subscribeMonthly() {
+        alert('Monthly subscription activated! (Demo - In production, this would connect to Stripe)');
+        currentUser.subscription = 'active';
+        const index = users.findIndex(u => u.id === currentUser.id);
+        users[index] = currentUser;
+        localStorage.setItem('eduja_users', JSON.stringify(users));
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        loadProfile();
+    }
+    
+    function subscribeAnnual() {
+        alert('Annual subscription activated! Save 25% (Demo - In production, this would connect to Stripe)');
+        currentUser.subscription = 'active';
+        const index = users.findIndex(u => u.id === currentUser.id);
+        users[index] = currentUser;
+        localStorage.setItem('eduja_users', JSON.stringify(users));
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        loadProfile();
+    }
+    
+    function loadAdminPanel() {
+        document.getElementById('welcomeMessage').innerHTML = `Welcome Admin, ${currentUser.name}! 👑<br><small>You have full system access</small>`;
+        
+        const stats = {
+            totalUsers: users.length,
+            students: users.filter(u => u.role === 'student').length,
+            teachers: users.filter(u => u.role === 'teacher').length,
+            quizzes: quizzes.length,
+            resources: resources.length
+        };
+        
+        let adminHtml = `
+            <div class="analytics-grid">
+                <div class="stat-card"><div class="stat-number">${stats.totalUsers}</div>Total Users</div>
+                <div class="stat-card"><div class="stat-number">${stats.students}</div>Students</div>
+                <div class="stat-card"><div class="stat-number">${stats.teachers}</div>Teachers</div>
+                <div class="stat-card"><div class="stat-number">${stats.quizzes}</div>Quizzes</div>
+            </div>
+            
+            <h3>All Users</h3>
+            <div id="allUsersList"></div>
+            
+            <h3>System Settings</h3>
+            <button onclick="exportData()">Export All Data (CSV)</button>
+            <button onclick="clearAllData()" style="background: #dc3545; color: white;">Clear All Data</button>
+        `;
+        
+        document.getElementById('studentSubjects').innerHTML = adminHtml;
+        
+        let usersHtml = '';
+        users.forEach(u => {
+            usersHtml += `
+                <div class="subject-card">
+                    <strong>${u.name || u.username}</strong> - ${u.role} 
+                    ${u.grade ? `- Grade ${u.grade}` : ''}
+                    <button onclick="editUser(${u.id})">Edit Role</button>
+                    <button onclick="deleteUser(${u.id})" style="background: #dc3545;">Delete</button>
+                </div>
+            `;
+        });
+        document.getElementById('allUsersList').innerHTML = usersHtml;
+    }
+    
+    function editUser(userId) {
+        const newRole = prompt('Enter new role (student/teacher/admin):');
+        if (newRole) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.role = newRole;
+                localStorage.setItem('eduja_users', JSON.stringify(users));
+                alert(`User role updated to ${newRole}`);
+                loadAdminPanel();
+            }
+        }
+    }
+    
+    function deleteUser(userId) {
+        if (confirm('Are you sure you want to delete this user?')) {
+            users = users.filter(u => u.id !== userId);
+            localStorage.setItem('eduja_users', JSON.stringify(users));
+            alert('User deleted');
+            loadAdminPanel();
+        }
+    }
+    
+    function exportData() {
+        let csv = "Username,Role,Grade,Subscription\n";
+        users.forEach(u => {
+            csv += `${u.username},${u.role},${u.grade || ''},${u.subscription || ''}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'eduja_export.csv';
+        link.click();
+    }
+    
+    function clearAllData() {
+        if (confirm('⚠️ WARNING: This will delete ALL data including users, quizzes, and announcements. This cannot be undone. Are you ABSOLUTELY sure?')) {
+            localStorage.clear();
+            alert('All data cleared. Refresh the page to reset.');
+            location.reload();
+        }
+    }
+    
+    function askAI() {
+        const question = document.getElementById('aiQuestion').value;
+        if (!question) {
+            alert('Please ask a question first!');
+            return;
+        }
+        
+        document.getElementById('aiAnswer').innerHTML = '<div class="progress-bar"><div class="progress-fill" style="width: 100%;">Thinking...</div></div>';
+        
+        // Simulated AI responses with DeepSeek-style answers
+        const responses = [
+            `Great question! ${question} Let me explain: In the Jamaican curriculum, we focus on understanding core concepts. The key points to remember are: 1) Break it down step by step, 2) Practice with real examples from Jamaica, and 3) Don't hesitate to ask for clarification. Would you like me to go deeper into any part?`,
+            `As your EduJA AI Tutor, I'd explain that ${question} relates to your ${currentUser?.grade ? 'Grade '+currentUser.grade : ''} studies. Here's a helpful way to think about it: Imagine you're solving a problem at your school in Jamaica... The answer becomes clearer when you apply local context. Want to try an example together?`,
+            `Excellent question about ${question}! In CSEC preparation, we encourage students to: First, understand the basic principles. Second, practice with past paper questions. Third, review your mistakes. The Jamaican Ministry of Education emphasizes these three steps for exam success. Would you like me to provide a practice question?`
+        ];
+        
+        setTimeout(() => {
+            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+            document.getElementById('aiAnswer').innerHTML = `
+                <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; border-left: 4px solid #FDBB30;">
+                    <strong>🤖 AI Tutor says:</strong><br>
+                    ${randomResponse}<br><br>
+                    <small>Powered by DeepSeek AI • Always learning, always helping 🇯🇲</small>
+                </div>
+            `;
+        }, 1500);
+    }
+    
+    // Check for saved session
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        const userExists = users.find(u => u.id === currentUser.id);
+        if (userExists) {
+            currentUser = userExists;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainNav').classList.remove('hidden');
+            if (currentUser.role === 'student') loadStudentDashboard();
+            if (currentUser.role === 'teacher') loadTeacherPortal();
+            if (currentUser.role === 'admin') loadAdminPanel();
+            showPage('dashboard');
+        }
+    }
+</script>
+</body>
+</html>
